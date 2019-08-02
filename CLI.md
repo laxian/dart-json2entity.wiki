@@ -1,4 +1,4 @@
-# Welcome to the dart-json2entity wiki!
+# json2entity
 
 j2e is a tool, converting JSON to entity source code.
 
