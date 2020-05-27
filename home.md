@@ -6,7 +6,7 @@ j2e is a tool, converting JSON to entity source code.
 
 ```yaml
 dependencies:
-  json2entity: ^1.0.8
+  json2entity: ^1.0.9
 ```
 then
 
@@ -16,7 +16,7 @@ Use dev_dependencies instead, if u do not use the source code of the library.
 
 ```yaml
 dev_dependencies:
-  json2entity: ^1.0.8
+  json2entity: ^1.0.9
 ```
 
 ## Usage
