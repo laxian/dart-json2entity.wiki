@@ -28,6 +28,7 @@ Usage:
         -o, --output                            Input output file path and name
         -v, --[no-]verbose                      Show verbose
         -s, --[no-]json-serializable-support    Indicates whether json-serializable is supported
+        -c, --[no-]camelize                     convert underscore to camel case
         -h, --[no-]help                         Help
 ```
 
@@ -330,5 +331,28 @@ class Image_listEntity {
   Map <String, dynamic> toJson() => {
     'url':url
   };
+}
+```
+
+#### 7 JSON with under_score field
+'''json
+j2e -j '{"result":1,"msg_list":"ok"}' -sc
+'''
+
+output:
+```dart
+import 'package:json_annotation/json_annotation.dart';part 'model.g.dart';
+@JsonSerializable()
+class Model {
+  num result;
+  @JsonKey(name: 'msg_list')
+  String msgList;
+  Model({
+    this.result,
+    this.msgList
+  });
+
+  factory Model.fromJson(Map<String, dynamic> json) => _$ModelFromJson(json);
+  Map<String, dynamic> toJson() => _$ModelToJson(this);
 }
 ```
